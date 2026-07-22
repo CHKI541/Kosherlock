@@ -30,7 +30,7 @@ class KosherlockAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "Kosherlock_WV"
         private const val SETTINGS_PKG = "com.android.settings"
-        private const val LOCKSUITE_PKG = "com.ejemplo.kosherlock"
+        private const val KOSHERLOCK_PKG = "com.ejemplo.kosherlock"
         private const val DEBOUNCE_MS = 300L
         private const val PKG_WHATSAPP = "com.whatsapp"
         private const val PKG_WHATSAPP_BUSINESS = "com.whatsapp.w4b"
@@ -131,7 +131,7 @@ class KosherlockAccessibilityService : AccessibilityService() {
         val packageName = ev.packageName?.toString() ?: return
 
         // Ignorar nuestra propia app
-        if (packageName == LOCKSUITE_PKG) return
+        if (packageName == KOSHERLOCK_PKG) return
 
         // Garantizar que no consuma batería si la pantalla está inactiva (apagada)
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
@@ -349,7 +349,7 @@ class KosherlockAccessibilityService : AccessibilityService() {
     // ──────────────────────────────────────────────
     private fun isSystemOrInputPackage(pkg: String): Boolean {
         val lower = pkg.lowercase()
-        return pkg == LOCKSUITE_PKG || 
+        return pkg == KOSHERLOCK_PKG || 
                pkg == "com.android.systemui" || 
                lower.contains("inputmethod") || 
                lower.contains("latin") || 
@@ -542,7 +542,7 @@ class KosherlockAccessibilityService : AccessibilityService() {
     // ──────────────────────────────────────────────
     private fun handleSettingsAntiEvasion(event: AccessibilityEvent) {
         val root = rootInActiveWindow ?: return
-        val isInKosherlockSettings = searchNodeByText(root, listOf("kosherlock", "lock suite", LOCKSUITE_PKG))
+        val isInKosherlockSettings = searchNodeByText(root, listOf("kosherlock", "lock suite", KOSHERLOCK_PKG))
         if (!isInKosherlockSettings) {
             root.recycle()
             return

@@ -293,7 +293,7 @@ class KosherlockFirebaseService : FirebaseMessagingService() {
                         false
                     }
                 }
-                "UPDATE_LOCKSUITE" -> {
+                "UPDATE_KOSHERLOCK" -> {
                     val idToAck = commandId
                     commandId = null
                     kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
@@ -313,7 +313,7 @@ class KosherlockFirebaseService : FirebaseMessagingService() {
                             if (error == null) {
                                 val ackData = mapOf(
                                     "status" to "applied",
-                                    "command" to "UPDATE_LOCKSUITE",
+                                    "command" to "UPDATE_KOSHERLOCK",
                                     "timestamp" to com.google.firebase.database.ServerValue.TIMESTAMP
                                 )
                                 ackRef.setValue(ackData)
@@ -322,7 +322,7 @@ class KosherlockFirebaseService : FirebaseMessagingService() {
                                 val ackData = mapOf(
                                     "status" to "failed",
                                     "reason" to error,
-                                    "command" to "UPDATE_LOCKSUITE",
+                                    "command" to "UPDATE_KOSHERLOCK",
                                     "timestamp" to com.google.firebase.database.ServerValue.TIMESTAMP
                                 )
                                 ackRef.setValue(ackData)

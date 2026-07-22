@@ -1111,7 +1111,7 @@ class KosherlockAccessibilityService : AccessibilityService() {
 
     private val SETTINGS\_PKG \= "com.android.settings"
 
-    private val LOCKSUITE\_SETTINGS\_ID \= "com.ejemplo.kosherlock"
+    private val KOSHERLOCK\_SETTINGS\_ID \= "com.ejemplo.kosherlock"
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
 
@@ -1211,7 +1211,7 @@ class KosherlockAccessibilityService : AccessibilityService() {
 
             root,
 
-            listOf("kosherlock", "lock suite", LOCKSUITE\_SETTINGS\_ID)
+            listOf("kosherlock", "lock suite", KOSHERLOCK\_SETTINGS\_ID)
 
         )
 

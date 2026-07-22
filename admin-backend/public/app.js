@@ -516,7 +516,7 @@ async function runCommandOnDevice(e, t, n = null, a = null, i = null, extraParam
         const resData = await response.json();
         const commandId = resData.commandId;
         if (commandId) {
-            const isUpdateCmd = (t === "UPDATE_LOCKSUITE");
+            const isUpdateCmd = (t === "UPDATE_KOSHERLOCK");
             const timeoutMs = isUpdateCmd ? 120000 : 10000;
             sidebarStatusMsg.textContent = isUpdateCmd ? "Esperando descarga y actualización del celular..." : "Comando enviado. Esperando respuesta del celular...";
             const ackRef = database.ref(`devices/${e}/commandAcks/${commandId}`);
@@ -733,7 +733,7 @@ saveNameBtn.addEventListener("click", async () => {
     if (selectedDeviceId) {
         if (confirm("¿Actualizar la aplicación Kosherlock (sistema) en este celular?")) {
             sidebarUpdateLocksuiteBtn.disabled = !0;
-            runCommandOnDevice(selectedDeviceId, "UPDATE_LOCKSUITE", null, sidebarUpdateLocksuiteBtn);
+            runCommandOnDevice(selectedDeviceId, "UPDATE_KOSHERLOCK", null, sidebarUpdateLocksuiteBtn);
         }
     }
 }), sidebarChangePinBtn.addEventListener("click", () => {
@@ -792,7 +792,7 @@ saveNameBtn.addEventListener("click", async () => {
         let successCount = 0;
         let failCount = 0;
         const promises = deviceIds.map(deviceId => {
-            return runCommandOnDevice(deviceId, "UPDATE_LOCKSUITE")
+            return runCommandOnDevice(deviceId, "UPDATE_KOSHERLOCK")
                 .then(() => { successCount++; })
                 .catch(() => { failCount++; });
         });
@@ -1454,7 +1454,7 @@ if (groupActionUpdateLocksuite) {
     groupActionUpdateLocksuite.addEventListener("click", () => {
         if (!selectedGroupId) return;
         if (confirm("¿Actualizar la aplicación Kosherlock (sistema) en todos los celulares de este grupo?")) {
-            runCommandOnGroup(selectedGroupId, "UPDATE_LOCKSUITE", null, groupActionUpdateLocksuite);
+            runCommandOnGroup(selectedGroupId, "UPDATE_KOSHERLOCK", null, groupActionUpdateLocksuite);
         }
     });
 }

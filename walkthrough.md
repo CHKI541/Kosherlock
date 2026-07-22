@@ -1,4 +1,4 @@
-# 🛠️ Walkthrough Técnico - LockSuite / Kosherlock MDM (v0.4.3)
+# 🛠️ Walkthrough Técnico - Kosherlock / Kosherlock MDM (v0.4.3)
 
 ---
 
@@ -28,7 +28,7 @@ Se solucionó la pérdida de internet provocada al encender la VPN en la versió
 1. **Eliminación del Lockdown Estricto (`lockdownEnabled = false`)**: En `PolicyManager.kt`, se cambió la configuración de `setAlwaysOnVpnPackage` a `lockdownEnabled = false`. Esto mantiene la VPN como permanente en el sistema pero permite que el tráfico nativo TCP (sitios web, WhatsApp, Mercado Pago) navegue sin caer en el túnel de captura DNS.
 2. **Cumplimiento RFC 2460 (Checksum UDP en IPv6)**: En `NetworkForwarder.kt`, se implementó el cálculo e inyección del Checksum UDP obligatorio para IPv6, evitando que el Kernel de Android 13 descarte las respuestas DNS.
 3. **Servidor DNS Upstream Dinámico**: En `NetworkForwarder.kt`, la función `getUpstreamDnsAddress()` detecta el servidor DNS real de la red activa (Wi-Fi o Móvil) en lugar de depender únicamente de `8.8.8.8`.
-4. **Desautorización de la propia app (`addDisallowedApplication`)**: Se excluyó a `com.ejemplo.locksuite` / `com.ejemplo.kosherlock` de su propia interfaz TUN en `KosherVpnService.kt`.
+4. **Desautorización de la propia app (`addDisallowedApplication`)**: Se excluyó a `com.ejemplo.kosherlock` / `com.ejemplo.kosherlock` de su propia interfaz TUN en `KosherVpnService.kt`.
 
 ---
 
@@ -36,7 +36,7 @@ Se solucionó la pérdida de internet provocada al encender la VPN en la versió
 
 - **Android App Core**:
   - `app/src/main/java/.../service/KosherVpnService.kt`: Servicio VPN DNS en Capa 3.
-  - `app/src/main/java/.../service/LockSuiteAccessibilityService.kt`: Servicio de Accesibilidad e intercepción visual.
+  - `app/src/main/java/.../service/KosherlockAccessibilityService.kt`: Servicio de Accesibilidad e intercepción visual.
   - `app/src/main/java/.../mdm/PolicyManager.kt`: Gestor de políticas Device Owner de Android.
   - `app/src/main/java/.../util/NetworkForwarder.kt`: Motor de reenvío de paquetes UDP y checksums.
 

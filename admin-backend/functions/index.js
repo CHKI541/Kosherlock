@@ -42,7 +42,7 @@ const ALLOWED_COMMANDS = new Set([
   "DISABLE_AI_MODE", "ENABLE_MAPS_IMAGE_BLOCKING", "DISABLE_MAPS_IMAGE_BLOCKING",
   "BLOCK_WHATSAPP_STATUS", "UNBLOCK_WHATSAPP_STATUS", "BLOCK_WHATSAPP_CHANNELS",
   "UNBLOCK_WHATSAPP_CHANNELS", "CHANGE_PIN", "ENABLE_STEALTH", "DISABLE_STEALTH",
-  "BLOCK_GIFS", "UNBLOCK_GIFS", "UPDATE_APP", "UPDATE_LOCKSUITE", "VERIFY_PIN",
+  "BLOCK_GIFS", "UNBLOCK_GIFS", "UPDATE_APP", "UPDATE_KOSHERLOCK", "VERIFY_PIN",
 ]);
 
 // Helper para verificar admin por email
@@ -142,7 +142,7 @@ exports.sendCommandV8 = onRequest(FUNCTION_OPTIONS, async (req, res) => {
       return;
     }
 
-    if (command !== "UPDATE_LOCKSUITE") {
+    if (command !== "UPDATE_KOSHERLOCK") {
       await verifyDevicePin(deviceId, deviceRef, deviceData, adminUid, devicePin, rememberDevice);
     }
 

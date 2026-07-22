@@ -1,12 +1,12 @@
-# 📜 DOCUMENTACIÓN COMPLETA DE FUNCIONES Y CAPACIDADES - LOCKSUITE / KOSHERLOCK MDM
+# 📜 DOCUMENTACIÓN COMPLETA DE FUNCIONES Y CAPACIDADES - KOSHERLOCK / KOSHERLOCK MDM
 
 ---
 
 ## 📌 1. Visión General del Sistema
-**LockSuite / Kosherlock** es una plataforma integral de **Control Parental, MDM (Mobile Device Management) y Filtrado de Contenidos Kosher** diseñada para dispositivos Android. Su arquitectura se compone de:
+**Kosherlock / Kosherlock** es una plataforma integral de **Control Parental, MDM (Mobile Device Management) y Filtrado de Contenidos Kosher** diseñada para dispositivos Android. Su arquitectura se compone de:
 
 1. **Aplicación Android Nativa (Cliente MDM)**: Instalada con privilegios de *Device Owner* (Propietario del Dispositivo) y Servicio de Accesibilidad/VPN.
-2. **Panel Web de Administración (`https://locksuite-nueva.web.app`)**: Interfaz web moderna de control remoto centralizado en tiempo real.
+2. **Panel Web de Administración (`https://kosherlock-nueva.web.app`)**: Interfaz web moderna de control remoto centralizado en tiempo real.
 3. **Servicios de Nube (Firebase & Cloud Functions)**: Sincronización instantánea de políticas, base de datos en tiempo real y entrega de comandos mediante Firebase Cloud Messaging (FCM).
 
 ---
@@ -17,7 +17,7 @@ Al instalarse como *Device Owner* (Propietario del Dispositivo mediante depuraci
 * **Bloqueo de Restablecimiento a Fábrica (`DISALLOW_FACTORY_RESET`)**: Impide que el usuario borre o formateé el teléfono desde los Ajustes de Android o desde el Menú de Recuperación (Recovery).
 * **Bloqueo de Modo Seguro (`DISALLOW_SAFE_BOOT`)**: Bloquea el reinicio del celular en "Modo Seguro" para evitar saltarse los servicios de supervisión.
 * **Bloqueo de Instalación de Apps Desconocidas (`DISALLOW_INSTALL_UNKNOWN_SOURCES`)**: Prohíbe la instalación de archivos APK de orígenes externos no autorizados.
-* **Bloqueo de Desinstalación de Aplicaciones (`DISALLOW_UNINSTALL_APPS`)**: Imposibilita la desinstalación de LockSuite o de aplicaciones protegidas seleccionadas por el administrador.
+* **Bloqueo de Desinstalación de Aplicaciones (`DISALLOW_UNINSTALL_APPS`)**: Imposibilita la desinstalación de Kosherlock o de aplicaciones protegidas seleccionadas por el administrador.
 * **Bloqueo de Creación de Usuarios e Invitados (`DISALLOW_ADD_USER` / `DISALLOW_USER_SWITCH`)**: Elimina el menú de usuarios secundarios o perfiles de invitado en Android.
 * **Bloqueo de Ajustes de Cuentas (`DISALLOW_MODIFY_ACCOUNTS`)**: Impide añadir o quitar cuentas de Google o correo del sistema sin autorización.
 * **Bloqueo de Ajustes de VPN y Red (`DISALLOW_CONFIG_VPN` / `DISALLOW_CONFIG_WIFI`)**: Impide alterar o apagar la configuración de la VPN o la red Wi-Fi.
@@ -32,7 +32,7 @@ Al instalarse como *Device Owner* (Propietario del Dispositivo mediante depuraci
   - Verifica cada pocos segundos que todos los servicios críticos (VPN, Accesibilidad, Sincronización) estén encendidos y operativos.
   - Si el sistema operativo intenta cerrar un servicio por falta de memoria, el Guardián lo vuelve a iniciar inmediatamente.
 
-* **Servicio de Accesibilidad e Intercepción de Ajustes (`LockSuiteAccessibilityService`)**:
+* **Servicio de Accesibilidad e Intercepción de Ajustes (`KosherlockAccessibilityService`)**:
   - **Supervisión de Pantalla en Tiempo Real**: Detecta cuándo el usuario ingresa a secciones sensibles de los Ajustes del sistema (para intentar quitar permisos, desactivar accesibilidad o modificar la hora).
   - **Pantalla de Protección Anti-Evasión**: Al detectar una intrusión en Ajustes, despliega una pantalla de bloqueo infranqueable solicitando el PIN de administrador.
   - **Filtro de Pestañas Específicas en Aplicaciones**:
@@ -80,7 +80,7 @@ Al instalarse como *Device Owner* (Propietario del Dispositivo mediante depuraci
   - Permite al administrador ocultar el ícono de cualquier app del lanzador o congelar su ejecución en el sistema.
 
 * **Modo Sigilo (Stealth Mode)**:
-  - Opción para ocultar la propia app LockSuite / Kosherlock del cajón de aplicaciones del teléfono para evitar distracciones o manipulación del usuario.
+  - Opción para ocultar la propia app Kosherlock / Kosherlock del cajón de aplicaciones del teléfono para evitar distracciones o manipulación del usuario.
 
 * **Modo Kiosco (`KioskLauncherActivity`)**:
   - Reemplaza el lanzador principal de Android por una interfaz segura que restringe el uso del celular únicamente a las apps aprobadas.
@@ -90,7 +90,7 @@ Al instalarse como *Device Owner* (Propietario del Dispositivo mediante depuraci
 
 ---
 
-## 🖥️ 7. Panel Web de Administración Centralizado (`https://locksuite-nueva.web.app`)
+## 🖥️ 7. Panel Web de Administración Centralizado (`https://kosherlock-nueva.web.app`)
 
 * **Monitoreo en Tiempo Real**:
   - Muestra el estado *"En línea / Desconectado"*, nivel de batería, dirección IP, versión de la app y timestamp de la última conexión de cada dispositivo.
